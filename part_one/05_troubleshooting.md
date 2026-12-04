@@ -114,6 +114,30 @@ bad_datatype.cpp:3:31: note:   initializing argument 1 of 'void print_with_endli
 
 Again this doesn't tell us what to do, it's up to the programmer to sort out what they intended (e.g. to call another function, to convert the integer to bytes, or to convert it into a string using another function first).
 
+### Errors specific to Visual Studio
+
+Some code which compiles with other compilers is rejected by Visual Studio. You may meet two cases while working through this primer.
+
+**Error `C4996`: "This function or variable may be unsafe".** Visual Studio treats some older C functions, such as `scanf`, `fopen` and `strcpy`, as unsafe and refuses to compile code which uses them. The error message looks something like
+
+```
+error C4996: 'scanf': This function or variable may be unsafe. Consider using scanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+```
+
+To use these functions anyway, add this line at the very top of your file, before any `#include` lines:
+
+```c++
+#define _CRT_SECURE_NO_WARNINGS
+```
+
+**Error `C2065`: "'M_PI': undeclared identifier".** Constants such as `M_PI` aren't part of the C++ standard. Other compilers provide them in `cmath` anyway, but Visual Studio only does if you add this line at the very top of your file, before any `#include` lines:
+
+```c++
+#define _USE_MATH_DEFINES
+```
+
+Other compilers ignore both of these lines, so it is safe to leave them in your code.
+
 ## Compiler non-errors
 
 Although the compiler flags many code mistakes that it can't compile, there are also many mistakes that it won't catch, at least by default. One of the most famous, though not necessarily the most frequent is the class of off-by-one errors when working with arrays and similar containers. As an example:

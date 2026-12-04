@@ -173,8 +173,9 @@ print(trapezium_rule(0, np.pi, f))
 Now let's convert it into a C++ version:
 
 ```c++
+#define _USE_MATH_DEFINES // Visual Studio needs this line for M_PI; other compilers ignore it
 #include <iostream> // for std::cout
-#include <cmath> // for std::sin
+#include <cmath> // for std::sin and M_PI
 
 double midpoint_rule(double a, double b, double (*func)(double), int number_intervals=10) {
     double interval_size = (b - a)/number_intervals;
