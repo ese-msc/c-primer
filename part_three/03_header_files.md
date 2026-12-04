@@ -1,4 +1,4 @@
-t# Header files and libraries
+# Header files and libraries
 ```{index} header files
 ```
 

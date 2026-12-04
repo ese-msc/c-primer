@@ -89,6 +89,7 @@ Let's write some C code
 
 ```c++
 
+#define _CRT_SECURE_NO_WARNINGS // Visual Studio refuses to compile scanf without this line; other compilers ignore it
 #include <stdio.h>
 #include <stdlib.h>
 int main( ) {

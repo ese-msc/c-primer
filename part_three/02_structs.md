@@ -1,6 +1,6 @@
 # Structures & Classes
 
-### The `struct` keyword (differs between C & C++)
+## The `struct` keyword (differs between C & C++)
 
 ```{index} structs
 ```
@@ -18,6 +18,7 @@ struct person_t {
 and then use it in most of the ways we would a basic datatype, e.g. in a function definiton
 
 ```c++
+#define _CRT_SECURE_NO_WARNINGS // Visual Studio refuses to compile strcpy without this line; other compilers ignore it
 #include <string.h> // for strcpy to copy strings into memory
 
 person_t initialize_person(char* name, int age, float height){
@@ -25,7 +26,7 @@ person_t initialize_person(char* name, int age, float height){
     strcpy(person.name, name);
     person.age = age;
     person.height = height;
-    return person
+    return person;
 }
 
 int compare_height(person_t &person1, person_t &person2){
@@ -60,7 +61,7 @@ otherwise, we would need to use `struct person_t` all the time instead of just `
 
 You may recognise our `person_t` as behaving a little like a Python class object without any methods. In fact, C++ has classes too, which is one of the places Python got the idea from, and the main feature which initially differentiated it from ordinary C.
 
-### The `class` keyword (C++ only)
+## The `class` keyword (C++ only)
 
 ```{index} classes
 ```
