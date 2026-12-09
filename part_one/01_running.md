@@ -57,11 +57,11 @@ Visual Studio organises code into *projects*. Each project builds one program, a
 2. Pick the C++ **Console App** template (you can type "console" into the search box to find it), then click `Next`.
 3. Give the project a name (for example `hello`), choose where to save it, and click `Create`.
 4. Visual Studio creates a source file called `hello.cpp` containing a short "Hello World!" program. You can replace its contents with code from this primer.
-5. Run the program with `Debug > Start Without Debugging` (`Ctrl+F5`). Visual Studio compiles your code, then opens a console window that shows its output. You can also type input into this window.
+5. Run the program with `Debug > Start Without Debugging` (`Ctrl+F5`), or the green outlined arrow on the toolbar. Visual Studio compiles your code, then opens a console window that shows its output. You can also type input into this window.
 
-`Debug > Start Debugging` (`F5`), or the green `Local Windows Debugger` button on the toolbar, also runs your program, but inside the debugger. This lets you pause your program and step through it line by line, which you will learn more about during the course.
+`Debug > Start Debugging` (`F5`), or the filled green `Local Windows Debugger` arrow on the toolbar, also runs your program, but inside the debugger. This lets you pause your program and step through it line by line, which you will learn more about during the course.
 
-If you change your source code, Visual Studio recompiles it automatically the next time you run it. Any compiler errors appear in the `Error List` window at the bottom of the screen.
+If you change your source code, Visual Studio recompiles it automatically the next time you run it. If your code doesn't compile, a message box tells you there were build errors; click `No` so that it doesn't run an older version of your program. To see the errors, click the red circle with a cross in it at the bottom of the editor, or choose `View > Error List`.
 
 ```{tip}
 Since each project can only contain one `main` function, you will need a new project for each separate program in this primer. To keep these together, you can add extra projects to the same *solution* by right-clicking on the solution in the `Solution Explorer`, then choosing `Add > New Project`. To choose which project runs, right-click it and select `Set as Startup Project`.
@@ -69,13 +69,13 @@ Since each project can only contain one `main` function, you will need a new pro
 
 #### Choosing the C++ standard
 
-C++ is updated every few years, with new versions of the language named after the year they were agreed (C++11, C++14, C++17, C++20, C++23 and so on). Unless you tell it otherwise, MSVC compiles your code as C++14. That is fine for everything in this primer, but if you want to use newer features (for example `std::numbers::pi`, the value of π, which was added in C++20) you will need to choose a newer standard:
+C++ is updated every few years, with new versions of the language named after the year they were agreed (C++11, C++14, C++17, C++20, C++23 and so on). New Console App projects in Visual Studio should already be set to C++20, which is fine for everything in this primer. To check or change the standard a project uses:
 
 1. Right-click your project in the `Solution Explorer` and choose `Properties`.
 2. At the top of the window, set `Configuration` to `All Configurations`.
-3. Under `Configuration Properties > General`, change `C++ Language Standard` to, for example, `ISO C++20 Standard (/std:c++20)`, then click `OK`.
+3. Under `Configuration Properties > General`, look at `C++ Language Standard`. Choose, for example, `ISO C++20 Standard (/std:c++20)` from the list, then click `OK`.
 
-You need to do this for each project. When compiling from the command line (see below), add the same option to the command instead, e.g. `cl /EHsc /std:c++20 hello.cpp`.
+Be aware that the `Default` option in this list is the older C++14, which is also what you get when compiling from the command line (see below). To use C++20 there, add the same option to the command, e.g. `cl /EHsc /std:c++20 hello.cpp`.
 
 #### Compiling from the command line (optional)
 
