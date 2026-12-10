@@ -177,7 +177,7 @@ const thebe_selector_output = ".cell_input div.highlight"
 <li class="toctree-l2"><a class="reference internal" href="part_one/exercises_one.html">Further Exercises</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="part_two/intro.html">Part II: C/C++ fundamentals</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="part_two/intro.html">Part II: C/C++ Fundamentals</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="part_two/01_datatypes.html">Data Types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="part_two/02_operators.html">C/C++ Operators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="part_two/03_control.html">C/C++ Control Structures</a></li>
@@ -188,10 +188,7 @@ const thebe_selector_output = ".cell_input div.highlight"
 <li class="toctree-l1 has-children"><a class="reference internal" href="part_three/intro.html">Part III: Beyond the Basics</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="part_three/01_pointers.html">Pointers - a window to variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="part_three/02_structs.html">Structures &amp; Classes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="part_three/03_header_files.html">Working with multiple files</a></li>
-
-
-
+<li class="toctree-l2"><a class="reference internal" href="part_three/03_header_files.html">Header files and libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="part_three/04_build_systems.html">Build Systems</a></li>
 <li class="toctree-l2"><a class="reference internal" href="part_three/05_combining_with_python.html">Combining C and Python</a></li>
 <li class="toctree-l2"><a class="reference internal" href="part_three/exercises_three.html">Further Exercises</a></li>
@@ -203,6 +200,7 @@ const thebe_selector_output = ".cell_input div.highlight"
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="changelog.html">Changes</a></li>
+
 
 
 
@@ -387,9 +385,9 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="introduction">
 <h1>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">#</a></h1>
-<p>Welcome to a short primer on using the C &amp; C++ programming languages. These notes were written for students on the ACSE and EDSML Masters courses in the Earth Science &amp; Engineering Department at Imperial College London.</p>
-<p>These notes assume some previous programming experience in Python, equivalent to that of the Modern Programming Methods or Numerical Programming in Python courses, however they should be possible for anyone with previous experience coding in an interpretted language.</p>
-<p>This primer combines some notes introducing C-like languages to novice users, along with some exercises to practise your new knowledge. It is split into three sections,  It will probably take a maximum of 16 hours to work through, depending on your previous knowledge and how far you go with the exercises.</p>
+<p>Welcome to a short primer on using the C &amp; C++ programming languages. These notes were written for students on the ACSE Masters course in the Earth Science &amp; Engineering Department at Imperial College London.</p>
+<p>These notes assume some previous programming experience in Python, equivalent to that of the Modern Programming Methods module, however they should be possible for anyone with previous experience coding in an interpreted language.</p>
+<p>This primer combines some notes introducing C-like languages to novice users, along with some exercises to practise your new knowledge. It is split into three sections: <a class="reference internal" href="part_one/intro.html"><span class="doc std std-doc">Getting Started</span></a>, <a class="reference internal" href="part_two/intro.html"><span class="doc std std-doc">C/C++ Fundamentals</span></a>, and <a class="reference internal" href="part_three/intro.html"><span class="doc std std-doc">Beyond the Basics</span></a>. It will probably take a maximum of 16 hours to work through, depending on your previous knowledge and how far you go with the exercises.</p>
 <section id="why-do-we-teach-c">
 <h2>Why do we teach C++?<a class="headerlink" href="#why-do-we-teach-c" title="Permalink to this heading">#</a></h2>
 <p>Python code is relatively easy to run (although not always easy to write), but doesn’t always run very quickly. By using a compiled language like C++ we can get “closer to the metal” of the computer processor and write code which generates a solution much faster (sometimes hundreds or thousands of times faster). Often this performance difference doesn’t matter, and the time taken to develop &amp; maintain the code is more important, but for certain large scale calculations, which can take hours or days to run, then these differences become important.</p>
@@ -490,7 +488,7 @@ By Imperial College London
 
   <p class="copyright">
     
-      © Copyright 2021-24.
+      © Copyright 2021-26.
       <br/>
     
   </p>

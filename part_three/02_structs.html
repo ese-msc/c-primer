@@ -65,7 +65,7 @@ const thebe_selector_output = ".cell_input div.highlight"
     <script>DOCUMENTATION_OPTIONS.pagename = 'part_three/02_structs';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Working with multiple files" href="03_header_files.html" />
+    <link rel="next" title="Header files and libraries" href="03_header_files.html" />
     <link rel="prev" title="Pointers - a window to variables" href="01_pointers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -178,7 +178,7 @@ const thebe_selector_output = ".cell_input div.highlight"
 <li class="toctree-l2"><a class="reference internal" href="../part_one/exercises_one.html">Further Exercises</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../part_two/intro.html">Part II: C/C++ fundamentals</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../part_two/intro.html">Part II: C/C++ Fundamentals</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../part_two/01_datatypes.html">Data Types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../part_two/02_operators.html">C/C++ Operators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../part_two/03_control.html">C/C++ Control Structures</a></li>
@@ -189,10 +189,7 @@ const thebe_selector_output = ".cell_input div.highlight"
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="intro.html">Part III: Beyond the Basics</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="01_pointers.html">Pointers - a window to variables</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Structures &amp; Classes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="03_header_files.html">Working with multiple files</a></li>
-
-
-
+<li class="toctree-l2"><a class="reference internal" href="03_header_files.html">Header files and libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="04_build_systems.html">Build Systems</a></li>
 <li class="toctree-l2"><a class="reference internal" href="05_combining_with_python.html">Combining C and Python</a></li>
 <li class="toctree-l2"><a class="reference internal" href="exercises_three.html">Further Exercises</a></li>
@@ -204,6 +201,7 @@ const thebe_selector_output = ".cell_input div.highlight"
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changes</a></li>
+
 
 
 
@@ -400,14 +398,15 @@ and a height. In C++ we can encode all of this into a user defined data type as:
 </pre></div>
 </div>
 <p>and then use it in most of the ways we would a basic datatype, e.g. in a function definiton</p>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span><span class="c1"> // for strcpy to copy strings into memory</span>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#define _CRT_SECURE_NO_WARNINGS </span><span class="c1">// Visual Studio refuses to compile strcpy without this line; other compilers ignore it</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span><span class="c1"> // for strcpy to copy strings into memory</span>
 
 <span class="n">person_t</span><span class="w"> </span><span class="nf">initialize_person</span><span class="p">(</span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">height</span><span class="p">){</span>
 <span class="w">    </span><span class="n">person_t</span><span class="w"> </span><span class="n">person</span><span class="p">;</span>
 <span class="w">    </span><span class="n">strcpy</span><span class="p">(</span><span class="n">person</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
 <span class="w">    </span><span class="n">person</span><span class="p">.</span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">age</span><span class="p">;</span>
 <span class="w">    </span><span class="n">person</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">height</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">person</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">person</span><span class="p">;</span>
 <span class="p">}</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">compare_height</span><span class="p">(</span><span class="n">person_t</span><span class="w"> </span><span class="o">&amp;</span><span class="n">person1</span><span class="p">,</span><span class="w"> </span><span class="n">person_t</span><span class="w"> </span><span class="o">&amp;</span><span class="n">person2</span><span class="p">){</span>
@@ -515,7 +514,7 @@ and a height. In C++ we can encode all of this into a user defined data type as:
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Working with multiple files</p>
+        <p class="prev-next-title">Header files and libraries</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -561,7 +560,7 @@ By Imperial College London
 
   <p class="copyright">
     
-      © Copyright 2021-24.
+      © Copyright 2021-26.
       <br/>
     
   </p>

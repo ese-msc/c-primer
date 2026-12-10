@@ -178,7 +178,7 @@ const thebe_selector_output = ".cell_input div.highlight"
 <li class="toctree-l2"><a class="reference internal" href="exercises_one.html">Further Exercises</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../part_two/intro.html">Part II: C/C++ fundamentals</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../part_two/intro.html">Part II: C/C++ Fundamentals</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../part_two/01_datatypes.html">Data Types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../part_two/02_operators.html">C/C++ Operators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../part_two/03_control.html">C/C++ Control Structures</a></li>
@@ -189,10 +189,7 @@ const thebe_selector_output = ".cell_input div.highlight"
 <li class="toctree-l1 has-children"><a class="reference internal" href="../part_three/intro.html">Part III: Beyond the Basics</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../part_three/01_pointers.html">Pointers - a window to variables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../part_three/02_structs.html">Structures &amp; Classes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../part_three/03_header_files.html">Working with multiple files</a></li>
-
-
-
+<li class="toctree-l2"><a class="reference internal" href="../part_three/03_header_files.html">Header files and libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../part_three/04_build_systems.html">Build Systems</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../part_three/05_combining_with_python.html">Combining C and Python</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../part_three/exercises_three.html">Further Exercises</a></li>
@@ -204,6 +201,7 @@ const thebe_selector_output = ".cell_input div.highlight"
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changes</a></li>
+
 
 
 
@@ -374,13 +372,19 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#web-based-solutions">Web based solutions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-natively">Compiling natively</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apple-macs-gcc-or-clang">Apple Macs: <code class="docutils literal notranslate"><span class="pre">gcc</span></code> or <code class="docutils literal notranslate"><span class="pre">clang</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#gcc-homebrew-and-vs-code">gcc, homebrew and VS code</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#xcode">Xcode</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-recommended-visual-studio-and-msvc">Windows (recommended): Visual Studio and MSVC</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-visual-studio">Installing Visual Studio</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-running-a-program">Creating and running a program</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-c-standard">Choosing the C++ standard</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-from-the-command-line-optional">Compiling from the command line (optional)</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-wsl-gcc-or-clang">Linux/WSL: <code class="docutils literal notranslate"><span class="pre">gcc</span></code> or <code class="docutils literal notranslate"><span class="pre">clang</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-visual-studio">Windows: Visual Studio</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#your-own-mac-or-linux-machine-vs-code-and-gcc">Your own Mac or Linux machine: VS Code and <code class="docutils literal notranslate"><span class="pre">gcc</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apple-macs-gcc-via-homebrew">Apple Macs: <code class="docutils literal notranslate"><span class="pre">gcc</span></code> via Homebrew</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apple-macs-xcode-and-clang">Apple Macs: Xcode and <code class="docutils literal notranslate"><span class="pre">clang</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-gcc">Linux: <code class="docutils literal notranslate"><span class="pre">gcc</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
@@ -397,91 +401,144 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="compiling-running-c-code">
 <h1>Compiling &amp; Running C++ Code<a class="headerlink" href="#compiling-running-c-code" title="Permalink to this heading">#</a></h1>
-<p id="index-0">Whereas Python is mostly fairly simple to get working with straight away, especially when working in interactive mode in a terminal interpreter session or a Jupyter notebook, C &amp; C++ have a few extra hurdles before you can get the computer to run your code. Your program must be compiled (and sometimes linked to other external standard or third party libraries) to produce a separate executable file containing native machine instructions for your system, before that file can be run to finaly solve your problem. In this section we present a number of ways of approaching this, listed in order of ease of use.</p>
+<p id="index-0">Whereas Python is mostly fairly simple to get working with straight away, especially when working in interactive mode in a terminal interpreter session or a Jupyter notebook, C &amp; C++ have a few extra hurdles before you can get the computer to run your code. Your program must be compiled (and sometimes linked to other external standard or third party libraries) to produce a separate executable file containing native machine instructions for your system, before that file can be run to finally solve your problem. In this section we present a number of ways of approaching this.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>In the <strong>Advanced Programming</strong> module in 2026-27, we will be using the following IDE and compiler combination on the Windows laptop provided to you by the College:</p>
+<ul class="simple">
+<li><p><strong>Visual Studio</strong> (the full IDE, not to be confused with Visual Studio Code)</p></li>
+<li><p>the Microsoft C/C++ compiler, <strong>MSVC</strong>, which comes with Visual Studio</p></li>
+</ul>
+<p>Please follow the <a class="reference internal" href="#windows-visual-studio"><span class="std std-ref">Windows instructions</span></a> below to set this up. The instructions for <a class="reference internal" href="#own-machine"><span class="std std-ref">your own Mac or Linux machine</span></a> are provided for future reference, or for those of you who want to work on a different computer.</p>
+</div>
 <section id="web-based-solutions">
 <h2>Web based solutions<a class="headerlink" href="#web-based-solutions" title="Permalink to this heading">#</a></h2>
-<p id="index-1">There are a variety of platforms which will allow you to run small one file C &amp; C++ programs or code snippets directly from your browser. A (non-exhaustive) list of examples includes:</p>
+<p id="index-1">If you just want to try out a snippet of code quickly, there are a variety of platforms which will allow you to run small one file C &amp; C++ programs directly from your browser. A (non-exhaustive) list of examples includes:</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://replit.com/languages/cpp">Replit</a></p></li>
-<li><p><a class="reference external" href="https://codepad.app/">Codepad</a></p></li>
 <li><p><a class="reference external" href="https://ideone.com/">Ideone</a></p></li>
+<li><p><a class="reference external" href="https://www.onlinegdb.com/online_c++_compiler">OnlineGDB</a></p></li>
 </ul>
-<p><img alt="" src="../_images/replit.jpeg" /></p>
-<p>On each of these platforms you can cut &amp; paste code from the examples in this primer, and then run the code to generate output, usually with a single click of the mouse on the button labelled <code class="docutils literal notranslate"><span class="pre">Run</span></code>. Note that not all platforms will let you interact with your code while it runs (Replit will, as well as linking to your GitHub account if you’d like to save your work).</p>
+<p><img alt="" src="../_images/ideone.png" /></p>
+<p>On each of these platforms you can cut &amp; paste code from the examples in this primer, and then run the code to generate output, usually with a single click of the mouse on the button labelled <code class="docutils literal notranslate"><span class="pre">Run</span></code>. If your program reads input from the keyboard, OnlineGDB lets you type it in while the program runs, just as you would on your own computer. On Ideone, you need to type the input into the <code class="docutils literal notranslate"><span class="pre">stdin</span></code> box before clicking <code class="docutils literal notranslate"><span class="pre">Run</span></code>.</p>
 </section>
 <section id="compiling-natively">
 <h2>Compiling natively<a class="headerlink" href="#compiling-natively" title="Permalink to this heading">#</a></h2>
-<p>A more long-term solution, and what you will be using during the Advanced Programming module, is to use a local compiler on your computer. There are many options out there, which depend on which operating system you are using. The following are some popular options available to you.</p>
+<p>A more long-term solution, and what you will be using during the Advanced Programming module, is to use a local compiler on your computer.</p>
+<section id="windows-recommended-visual-studio-and-msvc">
+<span id="windows-visual-studio"></span><h3>Windows (recommended): Visual Studio and MSVC<a class="headerlink" href="#windows-recommended-visual-studio-and-msvc" title="Permalink to this heading">#</a></h3>
+<p id="index-2">Visual Studio is Microsoft’s Integrated Development Environment (IDE). It combines an editor, the MSVC compiler and a debugger in a single application. Despite the similar name, it is a different program to Visual Studio Code.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>In the <strong>Advanced Programming</strong> module in 2025-26, we will be using the following IDE and compiler combination:</p>
-<ul class="simple">
-<li><p>VS Code</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">gcc</span></code> version 15</p></li>
-</ul>
-<p>Please see below for how to install this combination on the relevant operating system for your laptop.</p>
+<p>Note that this is the default option we will be using during Advanced Programming in January 2027.</p>
 </div>
-<section id="apple-macs-gcc-or-clang">
-<h3>Apple Macs: <code class="docutils literal notranslate"><span class="pre">gcc</span></code> or <code class="docutils literal notranslate"><span class="pre">clang</span></code><a class="headerlink" href="#apple-macs-gcc-or-clang" title="Permalink to this heading">#</a></h3>
-<p id="index-2">Mac users have a number of routes to set up their system for C++. We recommend the first method (i.e gcc) given below, since it provides most scope to expand later, but for completeness we also document the route to install the Apple C compilers and work with homebrew.</p>
-<section id="gcc-homebrew-and-vs-code">
-<h4>gcc, homebrew and VS code<a class="headerlink" href="#gcc-homebrew-and-vs-code" title="Permalink to this heading">#</a></h4>
-<p>The open source third-party mac package manager <a class="reference external" href="https://brew.sh/">Homebrew</a> provides preconfigured versions of a number of unix-like packages, including versions of the GNU C/C++ compilers.</p>
-<p>Most Mac users on the course will already have Homebrew installed, but for those that don’t, the application itself can be downloaded using the script &amp; instructions from the Homebrew homepage. Additional (and alternative) instructions can be found <a class="reference external" href="https://docs.brew.sh/Installation">here</a>. Once this installation is complete, running the command:</p>
+<section id="installing-visual-studio">
+<h4>Installing Visual Studio<a class="headerlink" href="#installing-visual-studio" title="Permalink to this heading">#</a></h4>
+<p>Your laptop probably already has VS Code installed, but you will need to install Visual Studio separately:</p>
+<ol class="arabic simple">
+<li><p>Download the free <strong>Visual Studio Community</strong> edition from <a class="reference external" href="https://visualstudio.microsoft.com/vs/community/">the Visual Studio website</a> and run the installer.</p></li>
+<li><p>When the installer asks which <em>workloads</em> to install, tick <strong>Desktop development with C++</strong>. This is the part that installs the MSVC compiler and the Windows libraries it needs.</p></li>
+<li><p>Click <code class="docutils literal notranslate"><span class="pre">Install</span></code> and wait for it to finish. This is a large download, so allow some time.</p></li>
+</ol>
+<p>If Visual Studio is already installed but you can’t create C++ projects, open the <strong>Visual Studio Installer</strong> from the Start menu, click <code class="docutils literal notranslate"><span class="pre">Modify</span></code> and add the <strong>Desktop development with C++</strong> workload.</p>
+</section>
+<section id="creating-and-running-a-program">
+<h4>Creating and running a program<a class="headerlink" href="#creating-and-running-a-program" title="Permalink to this heading">#</a></h4>
+<p>Visual Studio organises code into <em>projects</em>. Each project builds one program, and each program has exactly one <code class="docutils literal notranslate"><span class="pre">main</span></code> function (more on what a <code class="docutils literal notranslate"><span class="pre">main</span></code> function is later). To build your first program:</p>
+<ol class="arabic simple">
+<li><p>Open Visual Studio and choose <code class="docutils literal notranslate"><span class="pre">Create</span> <span class="pre">a</span> <span class="pre">new</span> <span class="pre">project</span></code>.</p></li>
+<li><p>Pick the C++ <strong>Console App</strong> template (you can type “console” into the search box to find it), then click <code class="docutils literal notranslate"><span class="pre">Next</span></code>.</p></li>
+<li><p>Give the project a name (for example <code class="docutils literal notranslate"><span class="pre">hello</span></code>), choose where to save it, and click <code class="docutils literal notranslate"><span class="pre">Create</span></code>.</p></li>
+<li><p>Visual Studio creates a source file called <code class="docutils literal notranslate"><span class="pre">hello.cpp</span></code> containing a short “Hello World!” program. You can replace its contents with code from this primer.</p></li>
+<li><p>Run the program with <code class="docutils literal notranslate"><span class="pre">Debug</span> <span class="pre">&gt;</span> <span class="pre">Start</span> <span class="pre">Without</span> <span class="pre">Debugging</span></code> (<code class="docutils literal notranslate"><span class="pre">Ctrl+F5</span></code>), or the green outlined arrow on the toolbar. Visual Studio compiles your code, then opens a console window that shows its output. You can also type input into this window.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">Debug</span> <span class="pre">&gt;</span> <span class="pre">Start</span> <span class="pre">Debugging</span></code> (<code class="docutils literal notranslate"><span class="pre">F5</span></code>), or the filled green <code class="docutils literal notranslate"><span class="pre">Local</span> <span class="pre">Windows</span> <span class="pre">Debugger</span></code> arrow on the toolbar, also runs your program, but inside the debugger. This lets you pause your program and step through it line by line, which you will learn more about during the course.</p>
+<p>If you change your source code, Visual Studio recompiles it automatically the next time you run it. If your code doesn’t compile, a message box tells you there were build errors; click <code class="docutils literal notranslate"><span class="pre">No</span></code> so that it doesn’t run an older version of your program. To see the errors, click the red circle with a cross in it at the bottom of the editor, or choose <code class="docutils literal notranslate"><span class="pre">View</span> <span class="pre">&gt;</span> <span class="pre">Error</span> <span class="pre">List</span></code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Since each project can only contain one <code class="docutils literal notranslate"><span class="pre">main</span></code> function, you will need a new project for each separate program in this primer. To keep these together, you can add extra projects to the same <em>solution</em> by right-clicking on the solution in the <code class="docutils literal notranslate"><span class="pre">Solution</span> <span class="pre">Explorer</span></code>, then choosing <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">&gt;</span> <span class="pre">New</span> <span class="pre">Project</span></code>. To choose which project runs, right-click it and select <code class="docutils literal notranslate"><span class="pre">Set</span> <span class="pre">as</span> <span class="pre">Startup</span> <span class="pre">Project</span></code>.</p>
+</div>
+</section>
+<section id="choosing-the-c-standard">
+<h4>Choosing the C++ standard<a class="headerlink" href="#choosing-the-c-standard" title="Permalink to this heading">#</a></h4>
+<p>C++ is updated every few years, with new versions of the language named after the year they were agreed (C++11, C++14, C++17, C++20, C++23 and so on). New Console App projects in Visual Studio should already be set to C++20, which is fine for everything in this primer. To check or change the standard a project uses:</p>
+<ol class="arabic simple">
+<li><p>Right-click your project in the <code class="docutils literal notranslate"><span class="pre">Solution</span> <span class="pre">Explorer</span></code> and choose <code class="docutils literal notranslate"><span class="pre">Properties</span></code>.</p></li>
+<li><p>At the top of the window, set <code class="docutils literal notranslate"><span class="pre">Configuration</span></code> to <code class="docutils literal notranslate"><span class="pre">All</span> <span class="pre">Configurations</span></code>.</p></li>
+<li><p>Under <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">Properties</span> <span class="pre">&gt;</span> <span class="pre">General</span></code>, look at <code class="docutils literal notranslate"><span class="pre">C++</span> <span class="pre">Language</span> <span class="pre">Standard</span></code>. Choose, for example, <code class="docutils literal notranslate"><span class="pre">ISO</span> <span class="pre">C++20</span> <span class="pre">Standard</span> <span class="pre">(/std:c++20)</span></code> from the list, then click <code class="docutils literal notranslate"><span class="pre">OK</span></code>.</p></li>
+</ol>
+<p>Be aware that the <code class="docutils literal notranslate"><span class="pre">Default</span></code> option in this list is the older C++14, which is also what you get when compiling from the command line (see below). To use C++20 there, add the same option to the command, e.g. <code class="docutils literal notranslate"><span class="pre">cl</span> <span class="pre">/EHsc</span> <span class="pre">/std:c++20</span> <span class="pre">hello.cpp</span></code>.</p>
+</section>
+<section id="compiling-from-the-command-line-optional">
+<h4>Compiling from the command line (optional)<a class="headerlink" href="#compiling-from-the-command-line-optional" title="Permalink to this heading">#</a></h4>
+<p>You can also use MSVC without creating a project, which can be quicker for a single file. Open <strong>Developer PowerShell for VS</strong> from the Start menu (an ordinary PowerShell window won’t be able to find the compiler), change to the folder containing your source file, and run</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span> <span class="o">/</span><span class="n">EHsc</span> <span class="n">hello</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">.</span>\<span class="n">hello</span><span class="o">.</span><span class="n">exe</span>
+</pre></div>
+</div>
+<p>Here <code class="docutils literal notranslate"><span class="pre">cl</span></code> is the MSVC compiler, and <code class="docutils literal notranslate"><span class="pre">/EHsc</span></code> turns on the standard C++ error handling which <code class="docutils literal notranslate"><span class="pre">iostream</span></code> expects. The first line compiles <code class="docutils literal notranslate"><span class="pre">hello.cpp</span></code> into an executable called <code class="docutils literal notranslate"><span class="pre">hello.exe</span></code>, and the second line runs it. As with any compiler, if you change the source code you must compile it again before running it.</p>
+</section>
+</section>
+<section id="your-own-mac-or-linux-machine-vs-code-and-gcc">
+<span id="own-machine"></span><h3>Your own Mac or Linux machine: VS Code and <code class="docutils literal notranslate"><span class="pre">gcc</span></code><a class="headerlink" href="#your-own-mac-or-linux-machine-vs-code-and-gcc" title="Permalink to this heading">#</a></h3>
+<p>If you choose to work on your own Mac or Linux machine instead of the College laptop, we suggest using the free <a class="reference external" href="https://code.visualstudio.com/">VS Code</a> editor, together with the GNU <code class="docutils literal notranslate"><span class="pre">gcc</span></code> compiler (version 16). Most of the C++ you will write is the same whichever compiler you use, but the Visual Studio project instructions in the module won’t apply directly, so you will need to compile your code from the terminal.</p>
+<p>After installing VS Code, open the <code class="docutils literal notranslate"><span class="pre">Extensions</span></code> view (the icon made of four squares on the left hand side) and install the <strong>C/C++</strong> extension published by Microsoft. This adds syntax highlighting, code completion and debugging support for C &amp; C++. Then install a compiler following the instructions for your system below.</p>
+<section id="apple-macs-gcc-via-homebrew">
+<h4>Apple Macs: <code class="docutils literal notranslate"><span class="pre">gcc</span></code> via Homebrew<a class="headerlink" href="#apple-macs-gcc-via-homebrew" title="Permalink to this heading">#</a></h4>
+<p id="index-3">The open source third-party Mac package manager <a class="reference external" href="https://brew.sh/">Homebrew</a> provides preconfigured versions of a number of unix-like packages, including versions of the GNU C/C++ compilers.</p>
+<p>Many Mac users will already have Homebrew installed, but for those that don’t, the application itself can be downloaded using the script &amp; instructions from the Homebrew homepage. Additional (and alternative) instructions can be found <a class="reference external" href="https://docs.brew.sh/Installation">here</a>. Once this installation is complete, running the command:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">brew</span> <span class="n">install</span> <span class="n">gcc</span>
 </pre></div>
 </div>
-<p>will install a recent version of <code class="docutils literal notranslate"><span class="pre">gcc</span></code> (version 15 as of early December 2025) as well as placing it in your standard path. Once installed, (and having opened a new terminal) you can confirm that things work by running the following command in a terminal</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gcc</span><span class="o">-</span><span class="mi">15</span> <span class="o">--</span><span class="n">version</span>
+<p>will install a recent version of <code class="docutils literal notranslate"><span class="pre">gcc</span></code> (version 16 as of December 2026) as well as placing it in your standard path. Once installed (and having opened a new terminal), you can confirm that things work by running the following command in a terminal</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gcc</span><span class="o">-</span><span class="mi">16</span> <span class="o">--</span><span class="n">version</span>
 </pre></div>
 </div>
 <p>You should see a response something like</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gcc</span><span class="o">-</span><span class="mi">15</span> <span class="p">(</span><span class="n">Homebrew</span> <span class="n">GCC</span> <span class="mf">15.2.0</span><span class="p">)</span> <span class="mf">15.2.0</span>
-<span class="n">Copyright</span> <span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="mi">2025</span> <span class="n">Free</span> <span class="n">Software</span> <span class="n">Foundation</span><span class="p">,</span> <span class="n">Inc</span><span class="o">.</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gcc</span><span class="o">-</span><span class="mi">16</span> <span class="p">(</span><span class="n">Homebrew</span> <span class="n">GCC</span> <span class="mf">16.2.0</span><span class="p">)</span> <span class="mf">16.2.0</span>
+<span class="n">Copyright</span> <span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="mi">2026</span> <span class="n">Free</span> <span class="n">Software</span> <span class="n">Foundation</span><span class="p">,</span> <span class="n">Inc</span><span class="o">.</span>
 <span class="n">This</span> <span class="ow">is</span> <span class="n">free</span> <span class="n">software</span><span class="p">;</span> <span class="n">see</span> <span class="n">the</span> <span class="n">source</span> <span class="k">for</span> <span class="n">copying</span> <span class="n">conditions</span><span class="o">.</span> <span class="n">There</span> <span class="ow">is</span> <span class="n">NO</span>
 <span class="n">warranty</span><span class="p">;</span> <span class="ow">not</span> <span class="n">even</span> <span class="k">for</span> <span class="n">MERCHANTABILITY</span> <span class="ow">or</span> <span class="n">FITNESS</span> <span class="n">FOR</span> <span class="n">A</span> <span class="n">PARTICULAR</span> <span class="n">PURPOSE</span><span class="o">.</span>
 </pre></div>
 </div>
-<p>To compile a C++ file called <code class="docutils literal notranslate"><span class="pre">hello.cpp</span></code> into an exectuable called <code class="docutils literal notranslate"><span class="pre">hello</span></code>, then run it, use a command like</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">g</span><span class="o">++-</span><span class="mi">15</span> <span class="o">-</span><span class="n">o</span> <span class="n">hello</span> <span class="n">hello</span><span class="o">.</span><span class="n">cpp</span>
+<p>To compile a C++ file called <code class="docutils literal notranslate"><span class="pre">hello.cpp</span></code> into an executable called <code class="docutils literal notranslate"><span class="pre">hello</span></code>, then run it, use a command like</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">g</span><span class="o">++-</span><span class="mi">16</span> <span class="o">-</span><span class="n">o</span> <span class="n">hello</span> <span class="n">hello</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">./</span><span class="n">hello</span>
 </pre></div>
 </div>
-<p>Here <code class="docutils literal notranslate"><span class="pre">g++-15</span></code> is the name of your new GNU C++ compiler (specifically, version number 14), the <code class="docutils literal notranslate"><span class="pre">-o</span></code> option specifies the name of the output file (the default is <code class="docutils literal notranslate"><span class="pre">a.out</span></code>) and we must list the <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> source file to compile into it. The second line then runs our new executable file which we have just compiled.</p>
+<p>Here <code class="docutils literal notranslate"><span class="pre">g++-16</span></code> is the name of your new GNU C++ compiler (specifically, version number 16), the <code class="docutils literal notranslate"><span class="pre">-o</span></code> option specifies the name of the output file (the default is <code class="docutils literal notranslate"><span class="pre">a.out</span></code>) and we must list the <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> source file to compile into it. The second line then runs our new executable file which we have just compiled.</p>
 <p>Remember, we only need to compile once, and then we can run the executable as many times as we like. If we make any changes to the source code, we must recompile before we can run the new version and see the results.</p>
 </section>
-<section id="xcode">
-<h4>Xcode<a class="headerlink" href="#xcode" title="Permalink to this heading">#</a></h4>
+<section id="apple-macs-xcode-and-clang">
+<h4>Apple Macs: Xcode and <code class="docutils literal notranslate"><span class="pre">clang</span></code><a class="headerlink" href="#apple-macs-xcode-and-clang" title="Permalink to this heading">#</a></h4>
 <p>An alternative is to install the <a class="reference external" href="https://mac.install.guide/commandlinetools/4.html">Xcode command line tools</a> by following the instructions on the linked page (if you haven’t already). This gives you access to the Apple version of the clang compiler.</p>
-<p>you can confirm that things work by running the following command in a terminal</p>
+<p>You can confirm that things work by running the following command in a terminal</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cc</span> <span class="o">--</span><span class="n">version</span>
 </pre></div>
 </div>
 <p>You should see a response something like</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Apple</span> <span class="n">clang</span> <span class="n">version</span> <span class="mf">17.0.0</span> <span class="p">(</span><span class="n">clang</span><span class="o">-</span><span class="mf">1700.4.4.1</span><span class="p">)</span>
-<span class="n">Target</span><span class="p">:</span> <span class="n">arm64</span><span class="o">-</span><span class="n">apple</span><span class="o">-</span><span class="n">darwin24</span><span class="mf">.6.0</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Apple</span> <span class="n">clang</span> <span class="n">version</span> <span class="mf">21.0.0</span> <span class="p">(</span><span class="n">clang</span><span class="o">-</span><span class="mf">2100.4.1.1</span><span class="p">)</span>
+<span class="n">Target</span><span class="p">:</span> <span class="n">arm64</span><span class="o">-</span><span class="n">apple</span><span class="o">-</span><span class="n">darwin27</span><span class="mf">.2.0</span>
 <span class="n">Thread</span> <span class="n">model</span><span class="p">:</span> <span class="n">posix</span>
 <span class="n">InstalledDir</span><span class="p">:</span> <span class="o">/</span><span class="n">Library</span><span class="o">/</span><span class="n">Developer</span><span class="o">/</span><span class="n">CommandLineTools</span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="nb">bin</span>
 </pre></div>
 </div>
 <p>although the precise values may be a little different.</p>
-<p>To compile a C++ file called <code class="docutils literal notranslate"><span class="pre">hello.cpp</span></code> into an exectuable called <code class="docutils literal notranslate"><span class="pre">hello</span></code>, then run it, use a command like</p>
+<p>To compile a C++ file called <code class="docutils literal notranslate"><span class="pre">hello.cpp</span></code> into an executable called <code class="docutils literal notranslate"><span class="pre">hello</span></code>, then run it, use a command like</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">c</span><span class="o">++</span> <span class="o">-</span><span class="n">o</span> <span class="n">hello</span> <span class="n">hello</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">./</span><span class="n">hello</span>
 </pre></div>
 </div>
 <p>Here <code class="docutils literal notranslate"><span class="pre">c++</span></code> is the name of your C++ compiler, the <code class="docutils literal notranslate"><span class="pre">-o</span></code> option specifies the name of the output file (the default is <code class="docutils literal notranslate"><span class="pre">a.out</span></code>) and we must list the <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> source file to compile into it. The second line then runs our new executable.</p>
 </section>
-</section>
-<section id="linux-wsl-gcc-or-clang">
-<h3>Linux/WSL: <code class="docutils literal notranslate"><span class="pre">gcc</span></code> or <code class="docutils literal notranslate"><span class="pre">clang</span></code><a class="headerlink" href="#linux-wsl-gcc-or-clang" title="Permalink to this heading">#</a></h3>
-<p id="index-3">Linux users are likely to find C compilers are either installed by default on most desktop distributions, or readily installable via the system package manager. Given the wide range of distributions in use, we can’t hope to cover all of them, but for some of the more popular ones:</p>
+<section id="linux-gcc">
+<h4>Linux: <code class="docutils literal notranslate"><span class="pre">gcc</span></code><a class="headerlink" href="#linux-gcc" title="Permalink to this heading">#</a></h4>
+<p id="index-4">Linux users are likely to find C compilers are either installed by default on most desktop distributions, or readily installable via the system package manager. Given the wide range of distributions in use, we can’t hope to cover all of them, but for some of the more popular ones:</p>
 <ul class="simple">
 <li><p>On Ubuntu/Debian (including WSL), use <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">build-essential</span></code></p></li>
 <li><p>On Arch Linux, use <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">pacman</span> <span class="pre">-S</span> <span class="pre">gcc</span></code></p></li>
-<li><p>On Red Hat/Fedora use <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">yum</span> <span class="pre">install</span> <span class="pre">devtoolset-8</span></code></p></li>
+<li><p>On Fedora, use <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">dnf</span> <span class="pre">install</span> <span class="pre">gcc-c++</span></code></p></li>
 </ul>
-<p>Once installed,  you can confirm that things work by running the following command in a terminal:</p>
+<p>Once installed, you can confirm that things work by running the following command in a terminal:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gcc</span> <span class="o">--</span><span class="n">version</span>
 </pre></div>
 </div>
@@ -492,26 +549,18 @@ document.write(`
 <span class="n">warranty</span><span class="p">;</span> <span class="ow">not</span> <span class="n">even</span> <span class="k">for</span> <span class="n">MERCHANTABILITY</span> <span class="ow">or</span> <span class="n">FITNESS</span> <span class="n">FOR</span> <span class="n">A</span> <span class="n">PARTICULAR</span> <span class="n">PURPOSE</span><span class="o">.</span>
 </pre></div>
 </div>
-<p>To compile a C++ file called <code class="docutils literal notranslate"><span class="pre">hello.cpp</span></code> into an exectuable called <code class="docutils literal notranslate"><span class="pre">hello</span></code>, then run it, use a command like</p>
+<p>To compile a C++ file called <code class="docutils literal notranslate"><span class="pre">hello.cpp</span></code> into an executable called <code class="docutils literal notranslate"><span class="pre">hello</span></code>, then run it, use a command like</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">o</span> <span class="n">hello</span> <span class="n">hello</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">./</span><span class="n">hello</span>
 </pre></div>
 </div>
 <p>Here <code class="docutils literal notranslate"><span class="pre">g++</span></code> is the name of your new GNU C++ compiler, the <code class="docutils literal notranslate"><span class="pre">-o</span></code> option specifies the name of the output file (the default is <code class="docutils literal notranslate"><span class="pre">a.out</span></code>) and we must list the <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> source file to compile into it. The second line then runs our new executable.</p>
 </section>
-<section id="windows-visual-studio">
-<h3>Windows: Visual Studio<a class="headerlink" href="#windows-visual-studio" title="Permalink to this heading">#</a></h3>
-<p id="index-4">For Windows users only, you can also obtain the Microsoft C/C++ compiler (MSVC) by downloading the Visual Studio community package <a class="reference external" href="https://visualstudio.microsoft.com/vs/community/">here</a>. Visual Studio is a sister package to Visual Studio Code, which combines build tools for several programming languages along with an Integrating Development Environment (IDE) to code them in.</p>
-<p>To compile a file, we must create a matching Visual Studio solution file. For a one line program, the easiest way to do this is to start from the <code class="docutils literal notranslate"><span class="pre">console</span> <span class="pre">application</span></code> template project, and modify the default file appropriately. We can then compile and run our source using the <code class="docutils literal notranslate"><span class="pre">Local</span> <span class="pre">Windows</span> <span class="pre">Debugger</span></code> play button, or  the <code class="docutils literal notranslate"><span class="pre">Debug&gt;Start</span> <span class="pre">Debugging</span> <span class="pre">(F5)</span></code> menu option.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>While MSVC and Visual Studio are a powerful combo, we will not be using them much in the Advanced Programming module. For those of you who go on to study Patterns for Parallel Programming (ACSE), you will likely see this IDE/compiler combination in more detail.</p>
-</div>
 </section>
 </section>
 <section id="summary">
 <h2>Summary<a class="headerlink" href="#summary" title="Permalink to this heading">#</a></h2>
-<p>You should now have found a method to compile C/C++ programs which works for you. It is fine to use either of the first two options for the duration of this primer, but you will find a local compiler much more use during the actual Advanced Programming course.</p>
+<p>You should now have a way to compile and run C/C++ programs. For the rest of this primer, and for the Advanced Programming module, we recommend using Visual Studio on your College laptop. A web based compiler is fine for trying out short snippets of code.</p>
 <p>In the next section we will start using our compiler to actually build some C++ code, as well as identifying more similarities and differences between C/C++ and Python.</p>
 </section>
 </section>
@@ -581,13 +630,19 @@ document.write(`
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#web-based-solutions">Web based solutions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-natively">Compiling natively</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apple-macs-gcc-or-clang">Apple Macs: <code class="docutils literal notranslate"><span class="pre">gcc</span></code> or <code class="docutils literal notranslate"><span class="pre">clang</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#gcc-homebrew-and-vs-code">gcc, homebrew and VS code</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#xcode">Xcode</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-recommended-visual-studio-and-msvc">Windows (recommended): Visual Studio and MSVC</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-visual-studio">Installing Visual Studio</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-running-a-program">Creating and running a program</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-c-standard">Choosing the C++ standard</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-from-the-command-line-optional">Compiling from the command line (optional)</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-wsl-gcc-or-clang">Linux/WSL: <code class="docutils literal notranslate"><span class="pre">gcc</span></code> or <code class="docutils literal notranslate"><span class="pre">clang</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-visual-studio">Windows: Visual Studio</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#your-own-mac-or-linux-machine-vs-code-and-gcc">Your own Mac or Linux machine: VS Code and <code class="docutils literal notranslate"><span class="pre">gcc</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apple-macs-gcc-via-homebrew">Apple Macs: <code class="docutils literal notranslate"><span class="pre">gcc</span></code> via Homebrew</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apple-macs-xcode-and-clang">Apple Macs: Xcode and <code class="docutils literal notranslate"><span class="pre">clang</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-gcc">Linux: <code class="docutils literal notranslate"><span class="pre">gcc</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
@@ -615,7 +670,7 @@ By Imperial College London
 
   <p class="copyright">
     
-      © Copyright 2021-24.
+      © Copyright 2021-26.
       <br/>
     
   </p>

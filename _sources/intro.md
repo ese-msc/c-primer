@@ -1,10 +1,10 @@
 # Introduction
 
-Welcome to a short primer on using the C & C++ programming languages. These notes were written for students on the ACSE and EDSML Masters courses in the Earth Science & Engineering Department at Imperial College London.
+Welcome to a short primer on using the C & C++ programming languages. These notes were written for students on the ACSE Masters course in the Earth Science & Engineering Department at Imperial College London.
 
-These notes assume some previous programming experience in Python, equivalent to that of the Modern Programming Methods or Numerical Programming in Python courses, however they should be possible for anyone with previous experience coding in an interpretted language.
+These notes assume some previous programming experience in Python, equivalent to that of the Modern Programming Methods module, however they should be possible for anyone with previous experience coding in an interpreted language.
 
-This primer combines some notes introducing C-like languages to novice users, along with some exercises to practise your new knowledge. It is split into three sections,  It will probably take a maximum of 16 hours to work through, depending on your previous knowledge and how far you go with the exercises.
+This primer combines some notes introducing C-like languages to novice users, along with some exercises to practise your new knowledge. It is split into three sections: [Getting Started](part_one/intro.md), [C/C++ Fundamentals](part_two/intro.md), and [Beyond the Basics](part_three/intro.md). It will probably take a maximum of 16 hours to work through, depending on your previous knowledge and how far you go with the exercises.
 
 ## Why do we teach C++?
 

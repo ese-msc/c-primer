@@ -21,11 +21,8 @@ int main(){
 }
 ```
 
-```{note} 
-To run this using Docker plus VS code, you will need to run the compile command in full in the terminal:
-    ```
-    g++ hello2.cpp -o hello2
-    ```
+```{note}
+In Visual Studio, run this with `Ctrl+F5` and type your answer into the console window which opens. If you are using VS Code on your own machine, compile and run the program in the terminal, so that you can type into it.
 ```
 
 The `>>` operator will automatically convert the input into an appropriate form for the datatype (as long as it's one of the standard C++ types like `int`, `float`, `double` etc. ). In the example above, this is just to a string, but we can also convert to integers or floating point numbers. Let's have an example, for example a program to calculate the mean of a sequence of floating point numbers.
@@ -86,7 +83,9 @@ The last useful way we'll talk about to pass information in to a program is via 
 As with input/output, the standard methods differ somewhat between C & C++. In C we use a collection of functions from `stdio.h`. For example to write a file:
 
 ```c
+#define _CRT_SECURE_NO_WARNINGS // Visual Studio refuses to compile fopen without this line; other compilers ignore it
 #include <stdio.h>
+#include <stdlib.h> // for exit
 
 int main()
 {
