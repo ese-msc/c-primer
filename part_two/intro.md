@@ -1,1 +1,1 @@
-# Part II: C/C++ fundamentals
+# Part II: C/C++ Fundamentals
